@@ -1,5 +1,7 @@
 # Country API
 
+[Русская версия ↓](#на-русском)
+
 A Java and Spring Boot project for storing and editing country records in MySQL. Records include names, ISO codes, population, and area.
 
 ## What it demonstrates
@@ -34,3 +36,21 @@ From another terminal, try `curl --fail http://localhost:8080/api/ping` and `cur
 | DELETE | `/api/country/{code}` | Delete a record |
 
 The repository includes a Spring application-context test, not a full API integration suite. This project is documented for local development.
+
+---
+
+## На русском
+
+API на Java и Spring Boot для хранения и редактирования данных о странах в MySQL. Записи содержат названия, коды ISO, население и площадь.
+
+### Как устроено
+
+REST-контроллер принимает запросы, отдельный слой проверяет правила приложения, а Spring Data JPA работает с MySQL. Ошибки некорректных, отсутствующих и конфликтующих записей обрабатываются централизованно.
+
+### Локальный запуск
+
+Нужны Java 25, Maven и локальный MySQL. Создай базу и отдельного пользователя для разработки. Задай параметры подключения переменными `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` и `SPRING_DATASOURCE_PASSWORD`, как в английском примере выше. Не коммить пароль в репозиторий.
+
+Запусти `mvn spring-boot:run`. В другом терминале проверь `curl --fail http://localhost:8080/api/ping` и `curl --fail http://localhost:8080/api/country`. Маршруты получения, создания, изменения и удаления записей перечислены в таблице выше.
+
+В репозитории есть тест запуска контекста Spring, а не полный набор интеграционных тестов API. Инструкции рассчитаны на локальную разработку.
